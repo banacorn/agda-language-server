@@ -1,0 +1,1877 @@
+{
+  "repository": "agda/agda-language-server",
+  "date": "2026-12-02",
+  "head": "62f4b18fffe518a7c2e1540476d50f55eac1881a",
+  "scope": {
+    "runs": 111,
+    "attempts": 130,
+    "from": "2026-03-12",
+    "through": "2026-12-02",
+    "recentFrom": "2026-10-01"
+  },
+  "recentFailures": [
+    {
+      "completed_at": "2026-12-01T15:48:02Z",
+      "conclusion": "failure",
+      "failed": [
+        "Set up job"
+      ],
+      "id": 142766574087,
+      "name": "Verify Native Artifact (macos-15-intel, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000097620",
+      "started_at": "2026-12-01T15:45:05Z",
+      "run": 46678534432,
+      "attempt": 1,
+      "cause": "github-action-dns",
+      "evidence": [
+        "2026-12-01T15:47:25.4432830Z ##[error]nodename nor servname provided, or not known (codeload.github.com:443)",
+        "2026-12-01T15:47:25.4487530Z ##[error]Failed to download archive 'https://codeload.github.com/actions/download-artifact/tar.gz/d3f86a106a0bac45b974a628896c90dbdf5c8093' after 3 attempts."
+      ]
+    },
+    {
+      "completed_at": "2026-11-25T12:58:49Z",
+      "conclusion": "failure",
+      "failed": [
+        "Update wasm32 cabal"
+      ],
+      "id": 139221297966,
+      "name": "Build WASM (2.7.0.1, Agda-2.7.0.1, 2-7-0, 702c924fdab93aa8992adca84e72a91c490f7b1b)",
+      "runner_name": "GitHub Actions 1000096162",
+      "started_at": "2026-11-25T12:58:10Z",
+      "run": 45618845052,
+      "attempt": 1,
+      "cause": "wasm-index-fallback",
+      "evidence": [
+        "2026-11-25T12:58:46.7984277Z Unexpected response 403 for http://objects-us-east-1.dream.io/hackage-mirror/timestamp.json",
+        "2026-11-25T12:58:46.8191933Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "completed_at": "2026-11-25T12:58:42Z",
+      "conclusion": "failure",
+      "failed": [
+        "Update wasm32 cabal"
+      ],
+      "id": 139221298221,
+      "name": "Build WASM (2.8.0, Agda-2.8.0, 2-8-0, e2f8c69414fa115328280ecc4de1d2b7a23be7fa)",
+      "runner_name": "GitHub Actions 1000096169",
+      "started_at": "2026-11-25T12:58:10Z",
+      "run": 45618845052,
+      "attempt": 1,
+      "cause": "wasm-index-fallback",
+      "evidence": [
+        "2026-11-25T12:58:40.9205056Z Unexpected response 403 for http://objects-us-east-1.dream.io/hackage-mirror/timestamp.json",
+        "2026-11-25T12:58:40.9336236Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "completed_at": "2026-11-20T06:37:10Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 136128448755,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000094657",
+      "started_at": "2026-11-20T06:32:24Z",
+      "run": 44688508646,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-20T06:37:06.8555353Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-20T06:37:06.8585505Z 1 out of 67 tests failed (41.29s)\r",
+        "2026-11-20T06:37:06.8904255Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-20T06:36:41Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 136128448875,
+      "name": "Build and Test (windows-latest, Agda-2.9.0)",
+      "runner_name": "GitHub Actions 1000094664",
+      "started_at": "2026-11-20T06:32:24Z",
+      "run": 44688508646,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-20T06:36:38.3045014Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-20T06:36:38.3065688Z 1 out of 90 tests failed (38.63s)\r",
+        "2026-11-20T06:36:38.3415731Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-20T06:35:53Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 136128448912,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000094665",
+      "started_at": "2026-11-20T06:32:24Z",
+      "run": 44688508646,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-20T06:35:50.7568781Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-20T06:35:50.7583511Z 1 out of 67 tests failed (29.45s)\r",
+        "2026-11-20T06:35:50.7863524Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-20T06:53:26Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 136134532436,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000094680",
+      "started_at": "2026-11-20T06:48:22Z",
+      "run": 44688508646,
+      "attempt": 2,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-20T06:53:22.6323686Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-20T06:53:22.6353012Z 1 out of 67 tests failed (49.75s)\r",
+        "2026-11-20T06:53:22.6765185Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T17:13:00Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135712483210,
+      "name": "Build and Test (windows-latest, Agda-2.9.0)",
+      "runner_name": "GitHub Actions 1000094337",
+      "started_at": "2026-11-19T16:34:49Z",
+      "run": 44567274147,
+      "attempt": 1,
+      "cause": "windows-render-path",
+      "evidence": [
+        "2026-11-19T17:12:52.1520038Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.1521615Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.1523078Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.1524531Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.1525944Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.1527541Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.5076448Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.5084484Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:52.5122561Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:12:56.4791928Z 9 out of 87 tests failed (4.33s)\r",
+        "2026-11-19T17:12:56.5097885Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T17:17:17Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135712297735,
+      "name": "Build and Test (windows-latest, Agda-2.9.0)",
+      "runner_name": "GitHub Actions 1000094317",
+      "started_at": "2026-11-19T16:32:37Z",
+      "run": 44567262246,
+      "attempt": 1,
+      "cause": "windows-render-path",
+      "evidence": [
+        "2026-11-19T17:17:07.5400125Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5404158Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5408100Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5411519Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5414050Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5416238Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.5421750Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.9789541Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:07.9836047Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T17:17:12.7926515Z 9 out of 87 tests failed (5.26s)\r",
+        "2026-11-19T17:17:12.8272066Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T16:38:07Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135684915156,
+      "name": "Build and Test (windows-latest, Agda-2.9.0)",
+      "runner_name": "GitHub Actions 1000094248",
+      "started_at": "2026-11-19T15:53:17Z",
+      "run": 44559539101,
+      "attempt": 1,
+      "cause": "windows-render-path",
+      "evidence": [
+        "2026-11-19T16:37:57.1875846Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1880965Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1884676Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1888148Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1891575Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1895077Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.1904368Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.2036237Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:37:57.2094506Z       Exception: An internal error has occurred. Please report this as a bug.\r",
+        "2026-11-19T16:38:02.1686022Z 9 out of 87 tests failed (4.98s)\r",
+        "2026-11-19T16:38:02.1997300Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T14:09:01Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135613122183,
+      "name": "Build and Test (ubuntu-24.04, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000094023",
+      "started_at": "2026-11-19T14:06:10Z",
+      "run": 44539331230,
+      "attempt": 1,
+      "cause": "server-message-timeout",
+      "evidence": [
+        "2026-11-19T14:08:58.2191138Z         Exception: Timed out waiting to receive a message from the server.",
+        "2026-11-19T14:08:58.2209153Z 1 out of 63 tests failed (62.62s)",
+        "2026-11-19T14:08:58.2363834Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T14:09:04Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135613122226,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000094015",
+      "started_at": "2026-11-19T14:04:12Z",
+      "run": 44539331230,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-19T14:09:00.8037047Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-19T14:09:01.4812952Z 1 out of 62 tests failed (5.57s)\r",
+        "2026-11-19T14:09:01.5060943Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T13:07:10Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 135577313360,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000093902",
+      "started_at": "2026-11-19T13:02:42Z",
+      "run": 44529032362,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-19T13:07:06.0802650Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-19T13:07:06.2869921Z 1 out of 62 tests failed (6.13s)\r",
+        "2026-11-19T13:07:06.3192769Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-12T23:45:05Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 131574428353,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000091588",
+      "started_at": "2026-11-12T23:39:42Z",
+      "run": 43330714064,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-12T23:44:57.8630771Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-12T23:45:00.5653613Z 1 out of 62 tests failed (6.83s)\r",
+        "2026-11-12T23:45:00.6103994Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-12T08:13:18Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 131054876808,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000091513",
+      "started_at": "2026-11-12T08:08:06Z",
+      "run": 43180461496,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-12T08:13:08.6221315Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-12T08:13:14.2633560Z 1 out of 62 tests failed (6.10s)\r",
+        "2026-11-12T08:13:14.2963211Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-11-11T08:16:25Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 130388940860,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000091349",
+      "started_at": "2026-11-11T07:33:10Z",
+      "run": 42980310444,
+      "attempt": 1,
+      "cause": "windows-fixture-copy",
+      "evidence": [
+        "2026-11-11T08:16:16.5784688Z         Exception: copyFile:atomicCopyFileContents:withReplacementFile:copyFileToHandle:openFile: resource busy (file is locked)\r",
+        "2026-11-11T08:16:21.0709212Z 1 out of 62 tests failed (5.30s)\r",
+        "2026-11-11T08:16:21.1027300Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "completed_at": "2026-10-30T06:39:24Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check the startup audit catches a dylib loaded from Homebrew (macOS)"
+      ],
+      "id": 123930237220,
+      "name": "Verify Native Artifact (macos-15, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000089743",
+      "started_at": "2026-10-30T06:39:09Z",
+      "run": 41011880874,
+      "attempt": 1,
+      "cause": "homebrew-formula",
+      "evidence": [
+        "2026-10-30T06:39:22.4447190Z ##[error]No available formula with the name \"icu4c@79\". Did you mean icu4c@78, icu4c@77, icu4c@76 or icu4c@75?",
+        "2026-10-30T06:39:22.4473360Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "completed_at": "2026-10-30T06:39:58Z",
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check the startup audit catches a dylib loaded from Homebrew (macOS)"
+      ],
+      "id": 123930421974,
+      "name": "Verify Native Artifact (macos-15, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000089754",
+      "started_at": "2026-10-30T06:39:45Z",
+      "run": 41011838574,
+      "attempt": 1,
+      "cause": "homebrew-formula",
+      "evidence": [
+        "2026-10-30T06:39:55.6846310Z ##[error]No available formula with the name \"icu4c@79\". Did you mean icu4c@78, icu4c@77, icu4c@76 or icu4c@75?",
+        "2026-10-30T06:39:55.6867880Z ##[error]Process completed with exit code 1."
+      ]
+    }
+  ],
+  "olderFailures": [
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294908,
+      "name": "Test Native Artifact (fresh runner) (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000082727",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:37.2905108Z FAIL: Agda reported DisplayInfoError: The lib directory C:\\sr\\snapshots\\05ce7cbc\\share\\x86_64-windows-ghc-9.10.2-cea6\\Agda-2.7.0.1\\lib does not exist\r",
+        "2026-09-23T05:28:37.3254724Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294920,
+      "name": "Test Native Artifact (fresh runner) (macos-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000082730",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:47.4166130Z FAIL: Agda reported DisplayInfoError: The lib directory /Users/runner/.stack/snapshots/aarch64-osx/82082087f7d6ef3440bd44920c670a2f6fac8dba9b14c774e9889f0780dc5ee8/9.10.2/share/aarch64-osx-ghc-9.10.2-b8ed/Agda-2.6.4.3/lib does not exist",
+        "2026-09-23T05:28:47.4279750Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294951,
+      "name": "Test Native Artifact (fresh runner) (ubuntu-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000082728",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:35.6186666Z FAIL: Agda reported DisplayInfoError: The lib directory /home/runner/.stack/snapshots/x86_64-linux/56824e2a4e6465b57f7d5894a4a8d7b04f173e2a0748c80a1c5163e66ac77275/9.10.2/share/x86_64-linux-ghc-9.10.2-aac9/Agda-2.6.4.3/lib does not exist",
+        "2026-09-23T05:28:35.6451437Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294956,
+      "name": "Test Native Artifact (fresh runner) (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000082732",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-server-timeout",
+      "evidence": [
+        "2026-09-23T05:30:44.0743418Z FAIL: timed out after 120s waiting for a message from the server\r",
+        "2026-09-23T05:30:44.1346012Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294969,
+      "name": "Test Native Artifact (fresh runner) (ubuntu-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000082729",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-server-timeout",
+      "evidence": [
+        "2026-09-23T05:30:41.7668824Z FAIL: timed out after 120s waiting for a message from the server",
+        "2026-09-23T05:30:41.7926769Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294997,
+      "name": "Test Native Artifact (fresh runner) (macos-15-intel, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000082735",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-server-timeout",
+      "evidence": [
+        "2026-09-23T05:30:43.5924990Z FAIL: timed out after 120s waiting for a message from the server",
+        "2026-09-23T05:30:43.6290710Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057294998,
+      "name": "Test Native Artifact (fresh runner) (macos-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000082733",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-server-timeout",
+      "evidence": [
+        "2026-09-23T05:30:39.3027890Z FAIL: timed out after 120s waiting for a message from the server",
+        "2026-09-23T05:30:39.3238520Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057295010,
+      "name": "Test Native Artifact (fresh runner) (ubuntu-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000082736",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:39.8653927Z FAIL: Agda reported DisplayInfoError: The lib directory /home/runner/.stack/snapshots/x86_64-linux/ee7650aa7f2126cc7a6add7cd984b077ebff626fa34ce2ef72d8c418d90a53f8/9.10.2/share/x86_64-linux-ghc-9.10.2-aac9/Agda-2.7.0.1/lib does not exist",
+        "2026-09-23T05:28:39.8771450Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057295012,
+      "name": "Test Native Artifact (fresh runner) (macos-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000082731",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:39.6054660Z FAIL: Agda reported DisplayInfoError: The lib directory /Users/runner/.stack/snapshots/aarch64-osx/ee6023c79d53f3d1236bc5c8d1f4160ed5b84e726d7b7d6102a8e22d121b739d/9.10.2/share/aarch64-osx-ghc-9.10.2-b8ed/Agda-2.7.0.1/lib does not exist",
+        "2026-09-23T05:28:39.6245230Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Check a completed Cmd_load on the packaged executable"
+      ],
+      "id": 107057295039,
+      "name": "Test Native Artifact (fresh runner) (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000082734",
+      "run": 35822217760,
+      "attempt": 1,
+      "cause": "packaged-agda-data-path",
+      "evidence": [
+        "2026-09-23T05:28:47.0512793Z FAIL: Agda reported DisplayInfoError: The lib directory C:\\sr\\snapshots\\b956dff0\\share\\x86_64-windows-ghc-9.10.2-cea6\\Agda-2.6.4.3\\lib does not exist\r",
+        "2026-09-23T05:28:47.0941154Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🏗 Setup Haskell (pinned Stack version, all platforms)"
+      ],
+      "id": 104718079950,
+      "name": "Build and Test (macos-15-intel, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000081852",
+      "run": 35072550027,
+      "attempt": 1,
+      "cause": "toolchain-download-dns",
+      "evidence": [
+        "2026-09-16T08:16:54.7403730Z getaddrinfo ENOTFOUND downloads.haskell.org",
+        "2026-09-16T08:17:39.7687010Z getaddrinfo ENOTFOUND downloads.haskell.org",
+        "2026-09-16T08:18:20.8022740Z ##[error]getaddrinfo ENOTFOUND downloads.haskell.org"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🏗 Setup Haskell (pinned Stack version, all platforms)"
+      ],
+      "id": 103743686971,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000081745",
+      "run": 34764661871,
+      "attempt": 1,
+      "cause": "toolchain-download-http-500",
+      "evidence": [
+        "2026-09-13T15:13:58.9241442Z ##[error]Unexpected HTTP response: 500\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103687125689,
+      "name": "Build WASM (2.6.4.3, Agda-2.6.4.3, 2-6-4, 8f35851954c39dc3849095bfd018bed9bd1b32ad)",
+      "runner_name": "GitHub Actions 1000081718",
+      "run": 34743424353,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-13T06:47:41.8899123Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103687125722,
+      "name": "Build WASM (2.8.0, Agda-2.8.0, 2-8-0, e2f8c69414fa115328280ecc4de1d2b7a23be7fa)",
+      "runner_name": "GitHub Actions 1000081720",
+      "run": 34743424353,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-13T06:47:51.4614758Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103687125725,
+      "name": "Build WASM (2.7.0.1, Agda-2.7.0.1, 2-7-0, 702c924fdab93aa8992adca84e72a91c490f7b1b)",
+      "runner_name": "GitHub Actions 1000081719",
+      "run": 34743424353,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-13T06:48:03.0189930Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103636451028,
+      "name": "Build WASM (2.8.0, Agda-2.8.0, 2-8-0, e2f8c69414fa115328280ecc4de1d2b7a23be7fa)",
+      "runner_name": "GitHub Actions 1000081670",
+      "run": 34724504584,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-12T23:10:24.9168768Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103636451063,
+      "name": "Build WASM (2.7.0.1, Agda-2.7.0.1, 2-7-0, 702c924fdab93aa8992adca84e72a91c490f7b1b)",
+      "runner_name": "GitHub Actions 1000081678",
+      "run": 34724504584,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-12T23:10:28.7510762Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "Validate ghc-wasm-meta toolchain executables"
+      ],
+      "id": 103636451114,
+      "name": "Build WASM (2.6.4.3, Agda-2.6.4.3, 2-6-4, 8f35851954c39dc3849095bfd018bed9bd1b32ad)",
+      "runner_name": "GitHub Actions 1000081681",
+      "run": 34724504584,
+      "attempt": 1,
+      "cause": "wasm-checkout-script-path",
+      "evidence": [
+        "2026-09-12T23:10:58.4865234Z ##[error]Process completed with exit code 127."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🏗️ Build Testings"
+      ],
+      "id": 102794363220,
+      "name": "Build and Test (macos-15-intel, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000081105",
+      "run": 34453479420,
+      "attempt": 1,
+      "cause": "hackage-dns",
+      "evidence": [
+        "2026-09-10T10:12:30.4420550Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102794363258,
+      "name": "Build and Test (macos-15-intel, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000081118",
+      "run": 34453479420,
+      "attempt": 1,
+      "cause": "hackage-dns",
+      "evidence": [
+        "2026-09-10T10:03:31.5737400Z ##[error]Process completed with exit code 1."
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102794363299,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000081070",
+      "run": 34453479420,
+      "attempt": 1,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T08:45:43.6589572Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102794363316,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000081071",
+      "run": 34453479420,
+      "attempt": 1,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T08:50:16.5141068Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T08:50:16.5318192Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102794363354,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000081072",
+      "run": 34453479420,
+      "attempt": 1,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T08:47:06.4617669Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T08:47:06.4818139Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102780313746,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000081036",
+      "run": 34448470252,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T07:43:59.7589242Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T07:43:59.7793758Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102780313770,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000081035",
+      "run": 34448470252,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T08:04:30.7445805Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T08:04:30.7626208Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102780313831,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000081037",
+      "run": 34448470252,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T07:56:33.1917171Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102757732873,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000080985",
+      "run": 34441593088,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T06:22:56.6948253Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T06:22:56.7143316Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "🧪 Run tests"
+      ],
+      "id": 102757732877,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000080984",
+      "run": 34441593088,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T06:10:43.4333555Z            als-test:  exited with: ExitFailure (-1073741511)\r",
+        "2026-09-10T06:10:43.4545353Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102757732905,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000080986",
+      "run": 34441593088,
+      "attempt": 2,
+      "cause": "windows-dll-entrypoint",
+      "evidence": [
+        "2026-09-10T06:10:52.2899534Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 101378039173,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000080358",
+      "run": 33992842319,
+      "attempt": 1,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-05T21:34:45.8973285Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-05T21:34:46.0030066Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 101378039207,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000080359",
+      "run": 33992842319,
+      "attempt": 1,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-05T21:34:19.0114384Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-05T21:34:19.0884897Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 101378039258,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000080362",
+      "run": 33992842319,
+      "attempt": 1,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-05T21:34:44.4932606Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-05T21:34:44.5831399Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102753617970,
+      "name": "Build and Test (windows-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000080968",
+      "run": 31732904951,
+      "attempt": 2,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-10T05:26:12.9831811Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-10T05:26:13.0710716Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102753618053,
+      "name": "Build and Test (windows-latest, Agda-2.7.0.1)",
+      "runner_name": "GitHub Actions 1000080972",
+      "run": 31732904951,
+      "attempt": 2,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-10T05:24:48.5773189Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-10T05:24:48.6476316Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [
+        "📸 Build Snapshot"
+      ],
+      "id": 102753618056,
+      "name": "Build and Test (windows-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000080977",
+      "run": 31732904951,
+      "attempt": 2,
+      "cause": "windows-missing-pkg-config",
+      "evidence": [
+        "2026-09-10T05:27:40.2335611Z text-icu                     > The program 'pkg-config' version >=0.9.0 is required but it could not be found.\r",
+        "2026-09-10T05:27:40.3257784Z ##[error]Process completed with exit code 1.\r"
+      ]
+    },
+    {
+      "conclusion": "failure",
+      "failed": [],
+      "id": 69935287383,
+      "name": "Build WASM",
+      "runner_name": "GitHub Actions 1000058503",
+      "run": 23976900281,
+      "attempt": 1,
+      "cause": "expired-log",
+      "evidence": []
+    },
+    {
+      "conclusion": "failure",
+      "failed": [],
+      "id": 66748003553,
+      "name": "Build WASM",
+      "runner_name": "GitHub Actions 1000055333",
+      "run": 22989763176,
+      "attempt": 1,
+      "cause": "expired-log",
+      "evidence": []
+    },
+    {
+      "conclusion": "failure",
+      "failed": [],
+      "id": 66748003630,
+      "name": "Build and Test (macos-latest, Agda-2.6.4.3)",
+      "runner_name": "GitHub Actions 1000055338",
+      "run": 22989763176,
+      "attempt": 1,
+      "cause": "expired-log",
+      "evidence": []
+    },
+    {
+      "conclusion": "failure",
+      "failed": [],
+      "id": 66748003651,
+      "name": "Build and Test (ubuntu-latest, Agda-2.8.0)",
+      "runner_name": "GitHub Actions 1000055342",
+      "run": 22989763176,
+      "attempt": 1,
+      "cause": "expired-log",
+      "evidence": []
+    }
+  ],
+  "artifactCascades": [
+    {
+      "run": 46678534432,
+      "attempt": 1,
+      "consumer": 142766574060,
+      "producer": 142753092073,
+      "producerConclusion": "cancelled"
+    },
+    {
+      "run": 44688508646,
+      "attempt": 1,
+      "consumer": 136130283367,
+      "producer": 136128448912,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44688508646,
+      "attempt": 1,
+      "consumer": 136130283393,
+      "producer": 136128448755,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44688508646,
+      "attempt": 1,
+      "consumer": 136130283411,
+      "producer": 136128448875,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44688508646,
+      "attempt": 2,
+      "consumer": 136136615059,
+      "producer": 136134532436,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44567274147,
+      "attempt": 1,
+      "consumer": 135752622010,
+      "producer": 135712483210,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44567262246,
+      "attempt": 1,
+      "consumer": 135779132080,
+      "producer": 135712297735,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44559539101,
+      "attempt": 1,
+      "consumer": 135730394346,
+      "producer": 135684915156,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44539331230,
+      "attempt": 1,
+      "consumer": 135625033316,
+      "producer": 135613122299,
+      "producerConclusion": "cancelled"
+    },
+    {
+      "run": 44539331230,
+      "attempt": 1,
+      "consumer": 135625033333,
+      "producer": 135613122183,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44539331230,
+      "attempt": 1,
+      "consumer": 135625033359,
+      "producer": 135613122226,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 44539331230,
+      "attempt": 1,
+      "consumer": 135625033539,
+      "producer": 135613122199,
+      "producerConclusion": "cancelled"
+    },
+    {
+      "run": 44529032362,
+      "attempt": 1,
+      "consumer": 135589783239,
+      "producer": 135577313360,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 43330714064,
+      "attempt": 1,
+      "consumer": 131576923189,
+      "producer": 131574428353,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 43180461496,
+      "attempt": 1,
+      "consumer": 131058817625,
+      "producer": 131054876808,
+      "producerConclusion": "failure"
+    },
+    {
+      "run": 42980310444,
+      "attempt": 1,
+      "consumer": 130428244172,
+      "producer": 130388940860,
+      "producerConclusion": "failure"
+    }
+  ],
+  "runnerFailures": [
+    {
+      "completed_at": "2026-12-01T21:22:39Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 142993503936,
+      "name": "Build and Test (macos-15, Agda-2.9.0)",
+      "runner_name": "",
+      "started_at": "2026-12-01T21:07:39Z",
+      "run": 46745373575,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-01T21:22:39Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 142993504179,
+      "name": "Build and Test (macos-15, Agda-2.8.0)",
+      "runner_name": "",
+      "started_at": "2026-12-01T21:07:39Z",
+      "run": 46745373575,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-12-01T15:42:14Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 142753092073,
+      "name": "Build and Test (macos-15, Agda-2.8.0)",
+      "runner_name": "",
+      "started_at": "2026-12-01T15:23:42Z",
+      "run": 46678534432,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T18:31:30Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135779132051,
+      "name": "Verify Native Artifact (macos-15, Agda-2.7.0.1)",
+      "runner_name": "",
+      "started_at": "2026-11-19T18:16:29Z",
+      "run": 44567262246,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T16:32:40Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135712152631,
+      "name": "Build and Test (macos-15, Agda-2.7.0.1)",
+      "runner_name": "",
+      "started_at": "2026-11-19T16:32:22Z",
+      "run": 44567220336,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "Canceling since a higher priority waiting request for CI-refs/pull/79/merge exists"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T16:32:40Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135712152808,
+      "name": "Build and Test (macos-15, Agda-2.9.0)",
+      "runner_name": "",
+      "started_at": "2026-11-19T16:32:22Z",
+      "run": 44567220336,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "Canceling since a higher priority waiting request for CI-refs/pull/79/merge exists"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T17:39:11Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135730394627,
+      "name": "Verify Native Artifact (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T16:59:51Z",
+      "run": 44559539101,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T16:17:25Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135691609392,
+      "name": "Verify Native Artifact (macos-15, Agda-2.7.0.1)",
+      "runner_name": "",
+      "started_at": "2026-11-19T16:01:58Z",
+      "run": 44559525863,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T15:37:18Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135662903689,
+      "name": "Build and Test (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T15:19:04Z",
+      "run": 44553411276,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T14:20:44Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135613122199,
+      "name": "Build and Test (macos-15, Agda-2.8.0)",
+      "runner_name": "",
+      "started_at": "2026-11-19T14:01:36Z",
+      "run": 44539331230,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T14:20:36Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135613122299,
+      "name": "Build and Test (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T14:01:36Z",
+      "run": 44539331230,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T15:41:24Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135664270115,
+      "name": "Build and Test (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T15:21:07Z",
+      "run": 44539331230,
+      "attempt": 2,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T15:56:26Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135677897479,
+      "name": "Verify Native Artifact (macos-15, Agda-2.7.0.1)",
+      "runner_name": "",
+      "started_at": "2026-11-19T15:41:25Z",
+      "run": 44539331230,
+      "attempt": 2,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T15:56:26Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135677897493,
+      "name": "Verify Native Artifact (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T15:41:25Z",
+      "run": 44539331230,
+      "attempt": 2,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T13:38:57Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135589783568,
+      "name": "Verify Native Artifact (macos-15, Agda-2.8.0)",
+      "runner_name": "",
+      "started_at": "2026-11-19T13:21:36Z",
+      "run": 44529032362,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T13:36:37Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135586726636,
+      "name": "Verify Native Artifact (macos-15, Agda-2.8.0)",
+      "runner_name": "",
+      "started_at": "2026-11-19T13:16:15Z",
+      "run": 44529023523,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    },
+    {
+      "completed_at": "2026-11-19T13:38:24Z",
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 135586726757,
+      "name": "Verify Native Artifact (macos-15, Agda-2.6.4.3)",
+      "runner_name": "",
+      "started_at": "2026-11-19T13:16:15Z",
+      "run": 44529023523,
+      "attempt": 1,
+      "annotations": [
+        {
+          "level": "failure",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts"
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        },
+        {
+          "level": "notice",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+        }
+      ]
+    }
+  ],
+  "olderRunnerCancellations": [
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 105532330425,
+      "name": "Build and Test (macos-latest, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 35323658260,
+      "annotations": [
+        "Canceling since a higher priority waiting request for CI-refs/pull/55/merge exists"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 105532330467,
+      "name": "Build and Test (macos-latest, Agda-2.6.4.3)",
+      "runner_name": "",
+      "run": 35323658260,
+      "annotations": [
+        "Canceling since a higher priority waiting request for CI-refs/pull/55/merge exists"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 102753618208,
+      "name": "Build and Test (macos-latest, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 31732904951,
+      "annotations": [
+        "Canceling since a higher priority waiting request for CI-refs/pull/47/merge exists"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69938042238,
+      "name": "Build and Test (macos-13, Agda-2.8.0)",
+      "runner_name": "",
+      "run": 23978055936,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69938042239,
+      "name": "Build and Test (macos-13, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 23978055936,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69938042241,
+      "name": "Build and Test (macos-13, Agda-2.6.4.3)",
+      "runner_name": "",
+      "run": 23978055936,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69936956886,
+      "name": "Build and Test (macos-13, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 23977607563,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69936956889,
+      "name": "Build and Test (macos-13, Agda-2.8.0)",
+      "runner_name": "",
+      "run": 23977607563,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69936956893,
+      "name": "Build and Test (macos-13, Agda-2.6.4.3)",
+      "runner_name": "",
+      "run": 23977607563,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69935287417,
+      "name": "Build and Test (macos-13, Agda-2.8.0)",
+      "runner_name": "",
+      "run": 23976900281,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69935287433,
+      "name": "Build and Test (macos-13, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 23976900281,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 69935287434,
+      "name": "Build and Test (macos-13, Agda-2.6.4.3)",
+      "runner_name": "",
+      "run": 23976900281,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 66748003617,
+      "name": "Build and Test (macos-13, Agda-2.6.4.3)",
+      "runner_name": "",
+      "run": 22989763176,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 66748003622,
+      "name": "Build and Test (macos-13, Agda-2.7.0.1)",
+      "runner_name": "",
+      "run": 22989763176,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    },
+    {
+      "conclusion": "cancelled",
+      "failed": [],
+      "id": 66748003634,
+      "name": "Build and Test (macos-13, Agda-2.8.0)",
+      "runner_name": "",
+      "run": 22989763176,
+      "annotations": [
+        "The configuration 'macos-13-us-default' is not supported"
+      ]
+    }
+  ],
+  "verification": {
+    "localSuite": {
+      "agda": "2.8.0",
+      "passed": 70
+    },
+    "localHoverStress": {
+      "rounds": 20,
+      "testsPerRound": 50,
+      "threads": 8
+    },
+    "localResponseRace": {
+      "oldFailsAtIteration": 512,
+      "currentPassedIterations": 1000000
+    },
+    "linuxResponseRace": {
+      "oldFailsAtIteration": 4313,
+      "currentPassedIterations": 1000000,
+      "jobUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46802420158/job/143191933396"
+    },
+    "integrationControl": {
+      "naturalOldServerRepetitions": 500,
+      "naturalOldServerHangReproduced": false,
+      "controlledOldDelayMicroseconds": 10000,
+      "controlledOldOutcome": "Timed out after ResponseInteractionPoints, matching the November 19 signature",
+      "controlledFixedDelayMicroseconds": 10000,
+      "controlledFixedOutcome": "passed; delay inside the MVar critical section",
+      "historicalAttribution": "The controlled experiment verifies this race can cause the exact historical signature; it does not prove the original execution's schedule."
+    },
+    "windowsCopy": {
+      "oldHeldReaderFailureReproduced": true,
+      "currentHeldReaderCopyPassed": true,
+      "currentConcurrentCopies": 6400,
+      "workers": 32,
+      "roundsPerFixture": 100,
+      "jobUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46802420158/job/143191932994"
+    },
+    "localMacArtifacts": {
+      "agda": [
+        "2.7.0.1",
+        "2.8.0",
+        "2.9.0"
+      ],
+      "architectures": [
+        "arm64 (native)",
+        "x64 (Rosetta)"
+      ],
+      "checks": [
+        "baseline startup",
+        "baseline completed Cmd_load",
+        "external ICU rejected at startup",
+        "external ICU rejected during completed load"
+      ],
+      "allPassed": true
+    },
+    "hostedMacAudit": {
+      "status": "Intel passed. Single macos-15 ARM job remained queued; cancelled after equivalent local native ARM and hosted macOS 26 ARM checks passed.",
+      "runUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46803768222"
+    },
+    "fullSuiteStress": [
+      {
+        "os": "ubuntu-24.04",
+        "agda": "2.7.0.1",
+        "rounds": 6,
+        "testsPerRound": 70,
+        "passed": true,
+        "job": 143191933396
+      },
+      {
+        "os": "windows-latest",
+        "agda": "2.7.0.1",
+        "rounds": 6,
+        "testsPerRound": 69,
+        "passed": true,
+        "job": 143191933593
+      },
+      {
+        "os": "windows-latest",
+        "agda": "2.8.0",
+        "rounds": 6,
+        "testsPerRound": 69,
+        "passed": true,
+        "job": 143191932994
+      },
+      {
+        "os": "windows-latest",
+        "agda": "2.9.0",
+        "rounds": 6,
+        "testsPerRound": 95,
+        "passed": true,
+        "job": 143191933499
+      }
+    ],
+    "hostedMacIntel": {
+      "passed": true,
+      "agda": [
+        "2.9.0",
+        "2.8.0",
+        "2.7.0.1"
+      ],
+      "checks": [
+        "baseline startup",
+        "baseline completed load",
+        "external-library rejection at startup",
+        "external-library rejection during completed load"
+      ],
+      "jobUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46803768222/job/143196502842"
+    },
+    "missingDataControl": {
+      "agda": "2.8.0",
+      "missingDataOutcome": "CmdRes then timeout with no further Agda messages, matching the September 23 artifact failures",
+      "validDataOutcome": "completed load",
+      "historicalFix": "0ff4166e375f7e0c3f503d7fea58e14d90fd335b"
+    },
+    "hostedMacCurrent": {
+      "passed": true,
+      "os": "macos-26-arm64",
+      "agda": [
+        "2.9.0",
+        "2.8.0",
+        "2.7.0.1"
+      ],
+      "checks": [
+        "baseline startup",
+        "baseline completed load",
+        "external-library rejection at startup",
+        "external-library rejection during completed load"
+      ],
+      "runUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46804410421",
+      "jobUrl": "https://github.com/banacorn/agda-language-server/actions/runs/46804410421/job/143198680685"
+    }
+  },
+  "limits": [
+    "Four failed March/April job logs return HTTP 410; retained annotations show only generic exit codes, so their causes are unrecoverable from GitHub's remaining evidence.",
+    "The November 25 WASM log omits intermediate repository errors; the original primary-server failure remains unknown.",
+    "Stress testing cannot establish the absence of all possible races.",
+    "Fewer queued macOS jobs cannot establish future hosted-runner availability.",
+    "Historical Windows status 0xC0000139 identifies a missing DLL entry point, but the logs do not name the specific DLL/symbol."
+  ],
+  "experiments": [
+    "https://github.com/banacorn/agda-language-server/tree/investigate/ci-flakes-20261202",
+    "https://github.com/banacorn/agda-language-server/tree/investigate/ci-macos-serialized-20261202",
+    "https://github.com/banacorn/agda-language-server/tree/investigate/ci-macos-latest-20261202"
+  ],
+  "invalidatedExperiments": [
+    {
+      "run": 46803488280,
+      "reason": "Intel Bash 3.2 empty-array error skipped the completed-load negative control despite a green job; fixed in c10bc7f and superseded by run 46803768222 with explicit completion assertions."
+    }
+  ],
+  "experimentCleanup": [
+    {
+      "run": 46802420158,
+      "reason": "All four native build-and-stress jobs passed; cancelled remaining queued macOS jobs after replacing the experimental helper and completing dedicated platform checks."
+    },
+    {
+      "run": 46803768222,
+      "reason": "Corrected Intel audit passed for all versions; cancelled still-queued macOS 15 ARM job after local native ARM and hosted macOS 26 checks passed."
+    }
+  ],
+  "conclusions": [
+    "Replace the Homebrew-specific negative control with copied external ICU libraries; verified on local macOS ARM, hosted macOS Intel, and hosted macOS 26 ARM.",
+    "Compiler-free artifact consumer checks can execute successfully on macos-latest; this experiment does not justify changing the GHC build runner.",
+    "The November Windows fixture race is reproducible with the old copy and absent in the forced-reader control plus 6400 concurrent copies of the fixed copy.",
+    "The response checkpoint race is reproduced naturally in the old standalone controller and produces the historical LSP timeout signature when its scheduling window is widened; the fixed controller passes the matching delayed control.",
+    "Recent missing-artifact errors are all downstream consequences of failed or cancelled build jobs.",
+    "DNS and HTTP failures during hosted setup are independently confirmed; in-step retries cannot help action downloads that fail before the step starts."
+  ],
+  "references": {
+    "windowsStatus": "https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-erref/596a1078-e883-4972-9bbc-49e60bebca55",
+    "reruns": "https://docs.github.com/en/actions/how-tos/manage-workflow-runs/re-run-workflows-and-jobs"
+  }
+}
