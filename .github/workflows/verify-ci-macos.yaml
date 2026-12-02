@@ -32,5 +32,7 @@ jobs:
             unzip -q "$name" -d "$release"
             python3 .github/scripts/check-artifact-lsp.py "$release/als" test/data/Unicode.agda --startup-only
             python3 .github/scripts/check-artifact-lsp.py "$release/als" test/data/Unicode.agda
-            bash .github/scripts/check-external-dylib.sh "$release" test/data/Unicode.agda
+            bash .github/scripts/check-external-dylib.sh "$release" test/data/Unicode.agda | tee "audit-$agda.log"
+            grep -F "startup audit correctly rejected copied external ICU" "audit-$agda.log"
+            grep -F "completed-load audit correctly rejected copied external ICU" "audit-$agda.log"
           done

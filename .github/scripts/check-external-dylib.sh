@@ -14,9 +14,9 @@ install_name_tool -change "$ref" "$target" "$scratch/leak/als"
 codesign -f -s - "$scratch/leak/als"
 leaked="$(python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$target")"
 for mode in startup completed-load; do
-  args=()
+  args=("$scratch/leak/als" "$fixture")
   [[ "$mode" != startup ]] || args+=(--startup-only)
-  if python3 .github/scripts/check-artifact-lsp.py "$scratch/leak/als" "$fixture" "${args[@]}" > "$scratch/audit.log" 2>&1; then
+  if python3 .github/scripts/check-artifact-lsp.py "${args[@]}" > "$scratch/audit.log" 2>&1; then
     cat "$scratch/audit.log"
     echo "::error::$mode audit accepted an external library"
     exit 1
