@@ -1,0 +1,522 @@
+name: Verify CI flakes
+on:
+  push:
+    branches: [investigate/ci-flakes-20261202]
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  STACK_VERSION: '3.3.1'
+  CACHE_ONLY: 'false'
+jobs:
+  build-and-test:
+    name: Build and Test
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, agda: Agda-2.9.0 }
+          - { os: windows-latest, agda: Agda-2.8.0 }
+          - { os: windows-latest, agda: Agda-2.7.0.1 }
+          - { os: ubuntu-24.04, agda: Agda-2.7.0.1 }
+    steps:
+
+    - name: 📥 Checkout repository
+      uses: actions/checkout@v4
+
+    - name: 📤 Install yq (Windows)
+      if: runner.os == 'Windows'
+      uses: frenck/action-setup-yq@v1
+      with:
+        # Unpinned 'latest' (the default) triggers an unauthenticated
+        # curl to api.github.com to resolve the newest release, which
+        # is vulnerable to shared-runner-IP anonymous rate limits.
+        version: v4.53.6
+
+    - name: 🎛️ Determine which version of Agda to target
+      run: |
+        STACK_YAML=$(echo stack-9.10.2-${{ matrix.agda }}.yaml)
+        STACK_YAML_ARG="--stack-yaml $(echo stack-9.10.2-${{ matrix.agda }}.yaml)"
+
+        # Determine artifact naming based on branch/tag
+        if [[ "${{ github.ref }}" == "refs/heads/master" ]]; then
+          PREFIX="als-dev"
+        elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+          PREFIX="als-${{ github.ref_name }}"
+        else
+          PREFIX="als"
+        fi
+
+        if [[ ${{ matrix.os }} == "ubuntu-24.04" ]]; then
+          ARTEFACT="$PREFIX-${{ matrix.agda }}-ubuntu"
+        fi
+        if [[ ${{ matrix.os }} == "macos-15" ]]; then
+          ARTEFACT="$PREFIX-${{ matrix.agda }}-macos-arm64"
+        fi
+        if [[ ${{ matrix.os }} == "macos-15-intel" ]]; then
+          ARTEFACT="$PREFIX-${{ matrix.agda }}-macos-x64"
+        fi
+        if [[ ${{ matrix.os }} == "windows-latest" ]]; then
+          ARTEFACT="$PREFIX-${{ matrix.agda }}-windows"
+        fi
+        
+        echo STACK_YAML_ARG="${STACK_YAML_ARG}" >> "${GITHUB_ENV}"
+        echo STACK_YAML="${STACK_YAML}"         >> "${GITHUB_ENV}"
+        echo ARTEFACT="${ARTEFACT}"             >> "${GITHUB_ENV}"
+
+    - name: 🎛️ Determine Stack resolver & GHC version
+      run: |
+        STACK_RESOLVER=$(yq .resolver $STACK_YAML)
+        GHC_VERSION=$(echo $(yq .compiler $STACK_YAML) | cut -c 5-)
+        echo STACK_RESOLVER="${STACK_RESOLVER}" >> "${GITHUB_ENV}"
+        echo GHC_VERSION="${GHC_VERSION}"       >> "${GITHUB_ENV}"
+
+    # Redesigned cache boundaries:
+    #  - The toolchain cache holds only the ghcup install directory
+    #    (~/.ghcup on Linux/macOS, C:\ghcup on Windows), keyed by the
+    #    pinned STACK_VERSION and GHC_VERSION (no Agda target -- shared
+    #    across the four Agda entries for this OS/architecture). It is
+    #    restored before Haskell setup so a hit lets setup skip
+    #    downloading GHC. Setup installs Stack separately, into the runner
+    #    tool cache, so this cache does not hold it. Both pinned versions
+    #    are verified afterward, and the cache is saved by the Agda 2.8.0
+    #    entry immediately after that verification -- independently of
+    #    the snapshot/dependency builds below, so a setup or
+    #    version-mismatch failure blocks the save but a later
+    #    dependency-build failure cannot suppress it.
+    #    Only the Agda 2.8.0 entry is allowed to save it, so the four
+    #    parallel jobs for one OS/architecture never race to write the
+    #    same key. haskell-actions/setup is pinned to a full commit SHA
+    #    (not the mutable v2 tag) so its installer behavior can't
+    #    silently change what a hit key was actually verified against.
+    #  - The compiled-dependency cache holds only
+    #    $STACK_ROOT/{snapshots,setup-exe-cache}, is Agda-specific (so
+    #    each Agda entry owns its own key), and is keyed by every
+    #    dimension that changes its compatibility (OS, arch, Stack, GHC,
+    #    ICU ABI, resolver, Agda target) plus CONFIG_HASH, so that a
+    #    prefix hit (only CONFIG_HASH differs) is only ever used when
+    #    every other dimension is identical, and any other dimension
+    #    changing yields a complete miss (the restore-keys prefix itself
+    #    changes, so a differently-configured entry cannot match it).
+    #  - No .stack-work caching: removed outright pending a future
+    #    measurement showing a net wall-clock benefit.
+
+    # ~/.ghcup is a symlink to /usr/local/.ghcup on GitHub-hosted Ubuntu
+    # runners (pre-provisioned by the runner image); actions/cache archives
+    # the symlink itself, not its target, so Linux must cache the real path
+    # directly. macOS and Windows have no such indirection.
+    # Parts of this tree belong to root on the runner image. Take ownership
+    # before the restore, or tar cannot restore directory modes and
+    # timestamps and actions/cache reports a miss after the download.
+    - name: Take ownership of the Linux toolchain cache directory
+      if: runner.os == 'Linux'
+      run: sudo chown -R "$(id -u):$(id -g)" /usr/local/.ghcup
+
+    - name: 💾 Restore Haskell toolchain cache (all platforms, shared across Agda targets, before setup)
+      id: haskell-toolchain
+      uses: actions/cache/restore@v4
+      with:
+        path: ${{ runner.os == 'Windows' && 'C:\ghcup' || runner.os == 'Linux' && '/usr/local/.ghcup' || '~/.ghcup' }}
+        key: ghcup-v1-${{ runner.os }}-${{ runner.arch }}-${{ env.STACK_VERSION }}-${{ env.GHC_VERSION }}
+
+    - name: 🏗 Setup Haskell (pinned Stack version, all platforms)
+      uses: haskell-actions/setup@6037f33647c3f17758a2356c80fc4a53d7e0685d # v2
+      with:
+        ghc-version: ${{ env.GHC_VERSION }}
+        enable-stack: true
+        stack-version: ${{ env.STACK_VERSION }}
+
+    - name: 🔍 Verify pinned Stack version
+      run: |
+        actual="$(stack --numeric-version)"
+        echo "Stack version: ${actual}"
+        if [[ "${actual}" != "${STACK_VERSION}" ]]; then
+          echo "::error::expected pinned Stack ${STACK_VERSION}, got ${actual}"
+          exit 1
+        fi
+
+    - name: 🔍 Verify pinned GHC version
+      run: |
+        actual="$(ghc --numeric-version)"
+        echo "GHC version: ${actual}"
+        if [[ "${actual}" != "${GHC_VERSION}" ]]; then
+          echo "::error::expected pinned GHC ${GHC_VERSION}, got ${actual}"
+          exit 1
+        fi
+
+    - name: 💾 Save Haskell toolchain cache (Agda 2.8.0 is the sole writer, right after setup+verification)
+      if: >
+        matrix.agda == 'Agda-2.8.0' &&
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/master' &&
+        steps.haskell-toolchain.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: ${{ runner.os == 'Windows' && 'C:\ghcup' || runner.os == 'Linux' && '/usr/local/.ghcup' || '~/.ghcup' }}
+        key: ${{ steps.haskell-toolchain.outputs.cache-primary-key }}
+
+    - name: 🎛️ Determine Stack root
+      run: |
+        STACK_ROOT="$(stack path $STACK_YAML_ARG --stack-root)"
+        echo STACK_ROOT="${STACK_ROOT}"         >> "${GITHUB_ENV}"
+
+    - name: ⚙️ Set PKG_CONFIG_PATH for the ICU library (on macOS)
+      if: runner.os == 'macOS'
+      run: |
+        echo PKG_CONFIG_PATH="$(brew --prefix)/opt/icu4c/lib/pkgconfig" >> "${GITHUB_ENV}"
+
+    - name: 📥 Install the icu library (on Windows)
+      if: runner.os == 'Windows'
+      run: |
+        # -Sy refreshes the package database first: the GH Windows runner
+        # image ships a bundled MSYS2 db snapshot that can reference
+        # package versions mirrors have since pruned, causing "failed
+        # retrieving file ... 404" across every configured mirror despite
+        # the requested packages being entirely unversioned here.
+        #
+        # mingw64, not clang64: with system-ghc: true, Cabal's configure
+        # step (via Stack) hardcodes --extra-include-dirs/--extra-lib-dirs
+        # pointing at Stack's bundled msys2/mingw64 tree regardless of
+        # which MSYS2 subsystem we install into, so the packages actually
+        # used by the linker must live under mingw64, not clang64.
+        stack exec $STACK_YAML_ARG -- pacman -Sy --noconfirm
+        stack exec $STACK_YAML_ARG -- pacman -S --noconfirm mingw-w64-x86_64-icu mingw-w64-x86_64-pkgconf
+
+    - name: 🛣️ Add MSYS2 mingw64 bin to PATH (on Windows)
+      if: runner.os == 'Windows'
+      run: |
+        stack path $STACK_YAML_ARG --extra-library-dirs | tr ',' '\n' | grep -i 'bin$' | sed 's/^ *//' >> "${GITHUB_PATH}"
+
+    - name: 🎛️ Resolve ICU version
+      env:
+        RUNNER_OS: ${{ runner.os }}
+      run: bash .github/scripts/resolve-icu-version.sh
+
+    # Includes the workflow file itself so a change to the dependency-build
+    # commands/flags (not just the project files below) also busts the
+    # cache, instead of silently reusing a build produced by different
+    # commands. Coarser than hashing just the relevant steps, but needs no
+    # separate script to keep in sync.
+    #
+    # DEPS_FINGERPRINT: only package.yaml's dependency-affecting content --
+    # every 'dependencies:' list, wherever nested under flag/arch 'when:'
+    # conditions -- extracted structurally via yq rather than hashing the
+    # whole file, so the package's own version or an unrelated ghc-options
+    # change (e.g. dropping -with-rtsopts) doesn't bust this cache. Mirrors
+    # the identical fix applied to the WASM dist-newstyle cache key.
+    # agda-language-server.cabal is intentionally not hashed: it is never
+    # committed (see .gitignore), and Stack regenerates it itself from
+    # package.yaml via its bundled hpack before every build, so hashing
+    # package.yaml already captures anything that would end up in it.
+    - name: 🎛️ Compute compiled-dependency CONFIG_HASH
+      run: |
+        DEPS_FINGERPRINT=$(yq -o=json '[.. | select(has("dependencies")) | .dependencies]' package.yaml | sha256sum | cut -d' ' -f1)
+        echo CONFIG_HASH="${{ hashFiles(env.STACK_YAML, format('{0}.lock', env.STACK_YAML), '.github/workflows/test.yaml') }}-${DEPS_FINGERPRINT}" >> "${GITHUB_ENV}"
+
+    - name: 🔍 Review all variables
+      run: |
+        echo "STACK_YAML      = ${STACK_YAML}"
+        echo "STACK_YAML_ARG  = ${STACK_YAML_ARG}"
+        echo "STACK_RESOLVER  = ${STACK_RESOLVER}"
+        echo "ARTEFACT        = ${ARTEFACT}"
+        echo "GHC_VERSION     = ${GHC_VERSION}"
+        echo "STACK_VERSION   = ${STACK_VERSION}"
+        echo "ICU_VERSION     = ${ICU_VERSION}"
+        echo "STACK_ROOT      = ${STACK_ROOT}"
+        echo "CONFIG_HASH     = ${CONFIG_HASH}"
+
+    - name: 💾 Restore compiled-dependency cache
+      id: stack-snapshot
+      uses: actions/cache/restore@v4
+      with:
+        path: |
+          ${{ env.STACK_ROOT }}/snapshots
+          ${{ env.STACK_ROOT }}/setup-exe-cache
+        key: stack-snapshot-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.STACK_VERSION }}-${{ env.GHC_VERSION }}-${{ env.ICU_VERSION }}-${{ env.STACK_RESOLVER }}-${{ matrix.agda }}-${{ env.CONFIG_HASH }}
+        restore-keys: |
+          stack-snapshot-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.STACK_VERSION }}-${{ env.GHC_VERSION }}-${{ env.ICU_VERSION }}-${{ env.STACK_RESOLVER }}-${{ matrix.agda }}-
+
+    - name: 📸 Build Snapshot
+      run: stack build $STACK_YAML_ARG --no-terminal --only-snapshot -j1
+
+    - name: 🏗️ Build Dependencies
+      id: build-deps
+      run: stack build $STACK_YAML_ARG --no-terminal --only-dependencies
+
+    - name: 🏗️ Build Testings
+      id: build-test-deps
+      run: stack build $STACK_YAML_ARG --test --no-terminal --only-dependencies
+
+    # Cache save point: both dependency-producing steps above must have
+    # succeeded, and only the designated writer(s) may save a key shared
+    # by more than one matrix entry. A later ALS build or test failure
+    # must not invalidate an already-saved compiled-dependency cache.
+    # (The macOS toolchain cache is saved earlier, right after Haskell
+    # setup and version verification -- see above.)
+
+    - name: 💾 Save compiled-dependency cache
+      if: >
+        (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && github.ref == 'refs/heads/master' &&
+        steps.build-deps.outcome == 'success' && steps.build-test-deps.outcome == 'success' &&
+        steps.stack-snapshot.outputs.cache-hit != 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: |
+          ${{ env.STACK_ROOT }}/snapshots
+          ${{ env.STACK_ROOT }}/setup-exe-cache
+        key: stack-snapshot-v3-${{ runner.os }}-${{ runner.arch }}-${{ env.STACK_VERSION }}-${{ env.GHC_VERSION }}-${{ env.ICU_VERSION }}-${{ env.STACK_RESOLVER }}-${{ matrix.agda }}-${{ env.CONFIG_HASH }}
+
+    - name: 🏗️ Build ALS
+      if: env.CACHE_ONLY != 'true'
+      run: stack build $STACK_YAML_ARG
+
+    - name: 📦 Bundle executable, DLLs and data files (on macOS)
+      if: runner.os == 'macOS' && env.CACHE_ONLY != 'true'
+      run: |  # Bundle icu4c DLLs
+
+        # see if icu4c has been installed
+        if [ "$(brew list | grep icu4c)" = "" ]
+            then
+                echo "installing icu4c"
+                brew install icu4c
+        fi
+
+        # get the directory of the DDLs we want (icuuc, icui18n, icudata)
+        dylib_dir=$(dirname "$(brew list icu4c | grep icuuc.dylib)")
+        echo "dylib_dir: $dylib_dir"
+
+        # find the path of "als"
+        executable=$(find "$(stack path $STACK_YAML_ARG --local-install-root)"/bin -name "als")
+        echo "executable: $executable"
+
+        # remove the old dylib, and make a new one
+        rm -rf dylib
+        mkdir dylib
+
+        ################################################################################
+        # icuuc
+        ################################################################################
+
+        icuuc_id=$(otool -L "$executable" | grep icuuc | awk '{print $1}')
+        icuuc_id_basename=$(basename "$icuuc_id")
+
+        icuuc_path=$dylib_dir/$icuuc_id_basename
+        icuuc_path_new=dylib/$icuuc_id_basename
+        icuuc_id_new=@loader_path/dylib/$icuuc_id_basename
+
+        # copy icuuc to the new directory
+        cp "$icuuc_path" "$icuuc_path_new"
+
+        # change icuuc's ID referenced by ALS
+        install_name_tool -change "$icuuc_id" "$icuuc_id_new" "$executable"
+
+        echo "icuuc referenced by ALS"
+        echo "    old ID  : $icuuc_id"
+        echo "    new ID  : $icuuc_id_new"
+        echo "    old path: $icuuc_path"
+        echo "    new path: $icuuc_path_new"
+
+        ################################################################################
+        # icui18n
+        ################################################################################
+
+        icui18n_id=$(otool -L "$executable" | grep icui18n | awk '{print $1}')
+        icui18n_id_basename=$(basename "$icui18n_id")
+
+        icui18n_path=$dylib_dir/$icui18n_id_basename
+        icui18n_path_new=dylib/$icui18n_id_basename
+        icui18n_id_new=@loader_path/dylib/$icui18n_id_basename
+
+        # copy icui18n to the new directory
+        cp "$icui18n_path" "$icui18n_path_new"
+
+        # change icui18n's ID referenced by ALS
+        install_name_tool -change "$icui18n_id" "$icui18n_id_new" "$executable"
+
+        echo "icui18n referenced by ALS"
+        echo "    old ID  : $icui18n_id"
+        echo "    new ID  : $icui18n_id_new"
+        echo "    old path: $icui18n_path"
+        echo "    new path: $icui18n_path_new"
+
+        ################################################################################
+        # icudata
+        ################################################################################
+
+        # otool -L "$icui18n_id" | grep icudata | awk '{print $1}'
+        icudata_id=$(otool -L "$icuuc_path" | grep icudata | awk '{print $1}')
+        icudata_id_basename=$(basename "$icudata_id")
+
+        icudata_path=$dylib_dir/$icudata_id_basename
+        icudata_path_new=dylib/$icudata_id_basename
+
+        # copy icudata to the new directory
+        cp "$icudata_path" "$icudata_path_new"
+
+        # no need of changing the ID because supposely it's already of "@loader_path"
+
+        echo "icudata referenced by icuuc"
+        echo "    old ID    : $icudata_id"
+        echo "    old path  : $icudata_path"
+        echo "    new path  : $icudata_path_new"
+
+    - name: 📦 Bundle ICU libraries (on Linux)
+      if: runner.os == 'Linux' && env.CACHE_ONLY != 'true'
+      run: |
+        command -v patchelf >/dev/null 2>&1 || sudo apt-get install -y patchelf
+
+        executable=$(find "$(stack path $STACK_YAML_ARG --local-install-root)/bin" -name "als")
+        echo "executable: $executable"
+
+        rm -rf lib
+        mkdir lib
+
+        for name in libicuuc libicui18n libicudata; do
+          entry=$(ldd "$executable" | grep "${name}\.so" || true)
+          if [[ -z "$entry" ]]; then
+            echo "::error::could not find $name in ldd output for $executable"
+            exit 1
+          fi
+          soname=$(echo "$entry" | awk '{print $1}')
+          real_path=$(readlink -f "$(echo "$entry" | awk '{print $3}')")
+          cp "$real_path" "lib/$soname"
+          echo "bundled $soname (from $real_path)"
+        done
+
+        # $ORIGIN is a dynamic-linker token (the directory containing
+        # the executable at run time), not a shell variable -- must
+        # stay unexpanded here.
+        patchelf --set-rpath '$ORIGIN/lib' "$executable"
+        echo "rpath set on $executable: $(patchelf --print-rpath "$executable")"
+
+    - name: 📦 Bundle executable, DLLs and data files (on Linux and macOS)
+      if: runner.os != 'Windows' && env.CACHE_ONLY != 'true'
+      id: zip
+      run: |
+        # locate the data-dir
+        datadir=$(find "$(stack path $STACK_YAML_ARG --snapshot-install-root)/share" -type d -name "Agda-*")
+        echo "datadir: $datadir"
+
+        # locate the executable
+        executable=$(find "$(stack path $STACK_YAML_ARG --local-install-root)/bin" -name "als")
+        echo "executable: $executable"
+
+        # make a temporary directory for compresssing
+        mkdir zip
+        cp -r "$datadir" zip/data
+        if [[ ${{ runner.os }} == "macOS" ]]; then
+            cp -r dylib zip/dylib
+        fi
+        if [[ ${{ runner.os }} == "Linux" ]]; then
+            cp -r lib zip/lib
+        fi
+        cp "$executable" zip/
+
+        # compress
+        cd zip
+        zip -r $ARTEFACT.zip ./*
+        cd ..
+        mv zip/$ARTEFACT.zip .
+        
+
+    - name: 📦 Bundle executable, DLLs and data files (on Windows)
+      if: runner.os == 'Windows' && env.CACHE_ONLY != 'true'
+      shell: pwsh
+      run: |
+        # locate the data-dir
+        $snapshot = (stack path $STACK_YAML_ARG --snapshot-install-root)
+        $datadir = (ls $snapshot\share *Agda-* -Recurse -Directory).FullName
+
+        # locate the executable
+        $local = (stack path $STACK_YAML_ARG --local-install-root)
+        $executable = (ls $local\bin *als.exe* -Recurse -File).FullName
+
+        # make a temporary directory for compresssing
+        mkdir zip
+        cp -r $datadir zip/data
+        cp $executable zip/
+
+        # include text-icu DLLs
+        $mingw64bin = (stack path $STACK_YAML_ARG --extra-library-dirs).split(", ") -match "\\bin"
+        cp (ls $mingw64bin *libicudt*) zip/
+        cp (ls $mingw64bin *libicuin*) zip/
+        cp (ls $mingw64bin *libicuuc*) zip/
+        # ICU imports these MinGW runtimes. Take them from ICU's own
+        # directory, so the bundled copies match the ICU they serve.
+        foreach ($runtime in @('libgcc_s_seh-1.dll', 'libstdc++-6.dll', 'libwinpthread-1.dll')) {
+          cp (Join-Path $mingw64bin $runtime) zip/ -ErrorAction Stop
+        }
+        ls zip
+
+        # compress
+        cd zip
+        Compress-Archive * "$($env:ARTEFACT).zip"
+        cd ..
+        mv zip/"$($env:ARTEFACT).zip" .
+  
+    - name: 🧪 Run tests
+      if: env.CACHE_ONLY != 'true'
+      run: stack test $STACK_YAML_ARG
+
+    - name: 📤 Upload native artifact
+      if: env.CACHE_ONLY != 'true'
+      uses: actions/upload-artifact@v4
+      with:
+        name: ${{ env.ARTEFACT }}
+        path: ${{ env.ARTEFACT }}.zip
+        if-no-files-found: error
+        retention-days: 7
+
+    - name: Repeat full suite with parallel tests
+      run: |
+        for round in 1 2 3 4 5; do
+          echo "Full-suite stress round $round"
+          stack test $STACK_YAML_ARG --test-arguments "--num-threads 8 --hide-successes"
+        done
+
+    - name: Verify Windows copy race and fix
+      if: runner.os == 'Windows' && matrix.agda == 'Agda-2.8.0'
+      run: |
+        ghc -Wall -threaded -rtsopts -outputdir repro/build-copy repro/CopyRace.hs -o repro/copy-race.exe
+        ./repro/copy-race.exe +RTS -N4
+
+    - name: Verify old and current response checkpoint behavior
+      if: runner.os == 'Linux'
+      run: |
+        ghc -O2 -threaded -rtsopts -irepro/old -isrc -outputdir repro/build-old repro/ResponseRace.hs -o repro/response-old
+        ghc -O2 -threaded -rtsopts -isrc -outputdir repro/build-current repro/ResponseRace.hs -o repro/response-current
+        ./repro/response-old old +RTS -N4
+        ./repro/response-current +RTS -N4
+
+  macos-audit:
+    name: External library audit (${{ matrix.os }}, ${{ matrix.agda }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [macos-15, macos-15-intel]
+        agda: ['2.9.0', '2.8.0', '2.7.0.1']
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch published artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          arch=arm64
+          [[ "${{ runner.arch }}" != X64 ]] || arch=x64
+          name="als-dev-Agda-${{ matrix.agda }}-macos-$arch.zip"
+          gh release download dev --repo agda/agda-language-server --pattern "$name"
+          mkdir release
+          unzip -q "$name" -d release
+      - name: Baseline packaged startup and completed load
+        run: |
+          python3 .github/scripts/check-artifact-lsp.py release/als test/data/Unicode.agda --startup-only
+          python3 .github/scripts/check-artifact-lsp.py release/als test/data/Unicode.agda
+      - name: Audit copied external ICU without Homebrew
+        run: bash .github/scripts/check-external-dylib.sh release test/data/Unicode.agda
