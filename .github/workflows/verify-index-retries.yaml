@@ -46,6 +46,10 @@ jobs:
         run: |
           [[ "${{ steps.toolchain.outputs.cache-hit }}" == true ]] || { echo '::error::production toolchain cache was not available'; exit 1; }
           "$HOME/.ghc-wasm/cabal/bin/cabal" --numeric-version
+      - name: Add the production toolchain to PATH
+        run: "$HOME/.ghc-wasm/add_to_github_path.sh"
+      - name: Validate the restored production toolchain
+        run: |
           bash als/.github/scripts/validate-wasm-toolchain.sh
       - name: Inject HTTP failures into real WASM Cabal, then recover
         run: python3 als/repro/test_index_retry_transport.py
