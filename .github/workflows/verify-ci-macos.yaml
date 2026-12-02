@@ -1,0 +1,36 @@
+name: Verify macOS audits with one runner per architecture
+on:
+  push:
+    branches: [investigate/ci-macos-serialized-20261202]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  audit:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15-intel, macos-15]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every Agda archive with one runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          arch=arm64
+          [[ "${{ runner.arch }}" != X64 ]] || arch=x64
+          for agda in 2.9.0 2.8.0 2.7.0.1; do
+            echo "Checking Agda $agda on $arch"
+            name="als-dev-Agda-$agda-macos-$arch.zip"
+            gh release download dev --repo agda/agda-language-server --pattern "$name"
+            release="release-$agda"
+            mkdir "$release"
+            unzip -q "$name" -d "$release"
+            python3 .github/scripts/check-artifact-lsp.py "$release/als" test/data/Unicode.agda --startup-only
+            python3 .github/scripts/check-artifact-lsp.py "$release/als" test/data/Unicode.agda
+            bash .github/scripts/check-external-dylib.sh "$release" test/data/Unicode.agda
+          done
