@@ -1,0 +1,55 @@
+name: Verify package-index retries
+
+on:
+  push:
+    branches: [investigate/ci-index-retries-20261202]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  retry-behavior:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: als
+      - name: Check retry bounds, backoff and exit status
+        run: python3 als/repro/test_index_retry.py
+
+  real-cabal:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      GHC_WASM_META_FLAVOUR: '9.10'
+      GHC_WASM_META_COMMIT_HASH: 'c3f44696d29aaeadd755d69c51735954bfcd59db'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: als
+      - name: Compute the production toolchain cache key
+        run: |
+          hash=$(printf '%s' "v1-${GHC_WASM_META_COMMIT_HASH}-${GHC_WASM_META_FLAVOUR}" | sha256sum | cut -d' ' -f1)
+          echo "WASM_TOOLCHAIN_KEY=ghc-wasm-v3-${{ runner.os }}-${{ runner.arch }}-${hash}" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        id: toolchain
+        with:
+          path: ~/.ghc-wasm
+          key: ${{ env.WASM_TOOLCHAIN_KEY }}
+      - name: Require the cached production toolchain
+        run: |
+          [[ "${{ steps.toolchain.outputs.cache-hit }}" == true ]] || { echo '::error::production toolchain cache was not available'; exit 1; }
+          "$HOME/.ghc-wasm/cabal/bin/cabal" --numeric-version
+          bash als/.github/scripts/validate-wasm-toolchain.sh
+      - name: Inject HTTP failures into real WASM Cabal, then recover
+        run: python3 als/repro/test_index_retry_transport.py
+      - name: Update the real WASM package index normally
+        run: bash als/.github/scripts/update-cabal-index.sh "$HOME/.ghc-wasm/wasm32-wasi-cabal/bin/wasm32-wasi-cabal"
+      - name: Update the native utilities package index normally
+        run: bash als/.github/scripts/update-cabal-index.sh "$HOME/.ghc-wasm/cabal/bin/cabal"
